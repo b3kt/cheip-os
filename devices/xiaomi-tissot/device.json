@@ -1,0 +1,14 @@
+{
+  "name": "Xiaomi Mi A1",
+  "codename": "xiaomi-tissot",
+  "soc": "Snapdragon 625 (MSM8953)",
+  "ram": "4 GB",
+  "arch": "aarch64",
+  "pmos_device": "qcom-msm8953",
+  "status": "port",
+  "maintainer": "b3kt",
+  "works": [],
+  "missing": ["display", "touch", "usb", "wifi", "bluetooth", "audio", "modem", "camera", "charging", "gpu", "suspend"],
+  "install": "fastboot",
+  "notes": "Generic postmarketOS port qcom-msm8953, booted by lk2nd. Nothing tested on the phone yet: everything is listed as missing until checked."
+}
