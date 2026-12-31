@@ -212,7 +212,8 @@ jobs:
               pmbootstrap -y install --zap --password "$PMOS_PASSWORD" $ADD || { tail -n 150 "$WORK/log.txt"; exit 1; }
               EXP=$(mktemp -d)
               pmbootstrap export "$EXP"
-              cp -L "$EXP/boot.img" "out/boot.img"
+              # lk2nd devices export lk2nd.img as their boot image
+              if [ -f "$EXP/boot.img" ]; then cp -L "$EXP/boot.img" out/boot.img; else cp -L "$EXP/lk2nd.img" out/boot.img; fi
               cp -L "$EXP/$PMDEV.img" "out/$DEV.img"
               ;;
           esac
