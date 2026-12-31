@@ -12,6 +12,8 @@ the boot slot, with the system image on `userdata`.
   package, which blanks and unblanks the screen before the shell starts.
 - USB networking: `ssh cheip@172.16.42.1`.
 - Wi-Fi.
+- Touch.
+- Charging.
 
 ## Does not work
 
@@ -21,7 +23,7 @@ the boot slot, with the system image on `userdata`.
 
 ## Not tested
 
-Touch, Bluetooth, audio, modem, charging, GPU, suspend.
+Bluetooth, audio, modem, GPU, suspend.
 
 ## Before installing
 
