@@ -1,0 +1,19 @@
+.github/workflows/port-images.yml
+  s_9215b3d41878c4::t_6dfa86da4e4b9a 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "98fa9307e740b5799221cc2c42b4dbfbe3ffa931",
+  "prompts": {},
+  "sessions": {
+    "s_9215b3d41878c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9d21d13-688d-444c-b789-7abbbb83dd27",
+        "model": "unknown"
+      },
+      "human_author": "b3kt <subekti.cahyo@hotmail.com>"
+    }
+  }
+}
