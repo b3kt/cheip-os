@@ -1,0 +1,25 @@
+devices/xiaomi-tissot/pkg/cheip-device-xiaomi-tissot.post-install
+  s_9215b3d41878c4::t_1e213eaf9eaca0 1-19
+devices/xiaomi-tissot/pkg/APKBUILD
+  s_9215b3d41878c4::t_1e213eaf9eaca0 1-18
+devices/xiaomi-tissot/pkg/tissot-screen.initd
+  s_9215b3d41878c4::t_1e213eaf9eaca0 1-27
+devices/xiaomi-tissot/pkg/cheip-device-xiaomi-tissot.post-upgrade
+  s_9215b3d41878c4::t_1e213eaf9eaca0 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a2a8d4fb70576e9a09ffdd50372425359af1af74",
+  "prompts": {},
+  "sessions": {
+    "s_9215b3d41878c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9d21d13-688d-444c-b789-7abbbb83dd27",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "b3kt <subekti.cahyo@hotmail.com>"
+    }
+  }
+}
