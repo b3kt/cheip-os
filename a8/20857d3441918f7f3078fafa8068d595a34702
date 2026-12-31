@@ -1,0 +1,25 @@
+.github/workflows/port-images.yml
+  s_9215b3d41878c4::t_757d747b7cbc06 272
+devices/xiaomi-tissot/build/prepare-aports.sh
+  s_9215b3d41878c4::t_1856e8c1e5ff8d 10-12
+docs/PORTING.md
+  s_9215b3d41878c4::t_eb128ff245cef0 93-115
+shell/src/keys.rs
+  s_9215b3d41878c4::t_aa2312c491b996 21-83,193,195,200-201,203,221,283-287,300,365-386
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a820857d3441918f7f3078fafa8068d595a34702",
+  "prompts": {},
+  "sessions": {
+    "s_9215b3d41878c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9d21d13-688d-444c-b789-7abbbb83dd27",
+        "model": "unknown"
+      },
+      "human_author": "b3kt <subekti.cahyo@hotmail.com>"
+    }
+  }
+}
