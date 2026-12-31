@@ -1,0 +1,27 @@
+#!/sbin/openrc-run
+# Mi A1: after boot the panel stays dark (backlight powered off, picture not
+# reaching it) until the framebuffer is blanked and unblanked once. Do that
+# before the shell takes the display.
+description="Mi A1 screen on"
+
+depend() {
+	need localmount
+	after udev
+	before cheip-shell
+}
+
+start() {
+	ebegin "Restarting the screen"
+	i=0
+	while [ ! -e /sys/class/graphics/fb0/blank ] && [ $i -lt 50 ]; do
+		sleep 0.1
+		i=$((i + 1))
+	done
+	echo 4 > /sys/class/graphics/fb0/blank
+	sleep 1
+	echo 0 > /sys/class/graphics/fb0/blank
+	for f in /sys/class/backlight/*/bl_power; do
+		echo 0 > "$f"
+	done
+	eend 0
+}
