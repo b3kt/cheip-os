@@ -7,6 +7,9 @@ PMA="$1"; DEV="$2/devices/xiaomi-tissot"
 KDIR=$(find "$PMA/device" -maxdepth 2 -type d -name linux-postmarketos-qcom-msm8953 | head -n 1)
 [ -n "$KDIR" ] || { echo "prepare-aports: linux-postmarketos-qcom-msm8953 not found in $PMA/device" >&2; exit 1; }
 
+# a shell built from this branch must replace the released one on a phone
+sed -i 's/^pkgrel=.*/pkgrel=1/' "$PMA/cheip/cheip-shell/APKBUILD"
+
 cp "$DEV"/kernel/*.patch "$KDIR/"
 CFG="$KDIR/config-postmarketos-qcom-msm8953.aarch64"
 [ -f "$CFG" ] || { echo "prepare-aports: $CFG not found" >&2; exit 1; }

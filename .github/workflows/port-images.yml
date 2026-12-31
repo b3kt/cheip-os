@@ -269,7 +269,7 @@ jobs:
         run: |
           mkdir -p pkgs
           # only locally built packages are under $WORK/packages
-          sudo find "$WORK/packages" -path '*/aarch64/*' \( -name 'linux-postmarketos-qcom-msm8953-[0-9]*.apk' -o -name "cheip-device-$DEV-[0-9]*.apk" \) -exec cp {} pkgs/ \;
+          sudo find "$WORK/packages" -path '*/aarch64/*' \( -name 'linux-postmarketos-qcom-msm8953-[0-9]*.apk' -o -name "cheip-device-$DEV-[0-9]*.apk" -o -name 'cheip-shell-[0-9]*.apk' \) -exec cp {} pkgs/ \;
           ls -l pkgs
           ls pkgs/linux-postmarketos-qcom-msm8953-*.apk >/dev/null 2>&1 || { echo "::error::the patched kernel was not built here"; exit 1; }
           tar -C pkgs -cf "$DEV-packages.tar" .

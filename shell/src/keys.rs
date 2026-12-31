@@ -18,6 +18,69 @@ pub enum Key {
     Recents,
 }
 
+/// A device's own navigation keys: see docs/PORTING.md
+const NAV_CONF: &str = "/etc/cheip/navkeys.conf";
+
+/// Which evdev codes are Back, Home and Recents on this device
+pub struct NavMap(Vec<(u16, Key)>);
+
+impl Default for NavMap {
+    fn default() -> Self {
+        // KEY_HOME, KEY_HOMEPAGE, KEY_BACK, KEY_MENU, KEY_APPSELECT
+        Self(vec![(102, Key::Home), (172, Key::Home), (158, Key::Back), (139, Key::Recents), (0x244, Key::Recents)])
+    }
+}
+
+impl NavMap {
+    /// The defaults, changed by lines "code = back|home|recents|none" (code in
+    /// decimal or 0x hex, `#` starts a comment). Power and volume keep their
+    /// job; a line that does not read is skipped
+    pub fn parse(conf: &str) -> Self {
+        let mut map = Self::default();
+        for line in conf.lines() {
+            let line = line.split('#').next().unwrap_or("");
+            let Some((code, action)) = line.split_once('=') else { continue };
+            let code = code.trim();
+            let code = match code.strip_prefix("0x") {
+                Some(hex) => u16::from_str_radix(hex, 16),
+                None => code.parse(),
+            };
+            // KEY_VOLUMEDOWN, KEY_VOLUMEUP, KEY_POWER
+            let Ok(code) = code else { continue };
+            if (114..=116).contains(&code) {
+                continue;
+            }
+            let key = match action.trim() {
+                "back" => Some(Key::Back),
+                "home" => Some(Key::Home),
+                "recents" => Some(Key::Recents),
+                "none" => None,
+                _ => continue,
+            };
+            map.0.retain(|&(c, _)| c != code);
+            if let Some(key) = key {
+                map.0.push((code, key));
+            }
+        }
+        map
+    }
+
+    pub fn get(&self, code: u16) -> Option<Key> {
+        self.0.iter().find(|&&(c, _)| c == code).map(|&(_, k)| k)
+    }
+
+    /// The action of an evdev key event: on the press only, never on the
+    /// release (0) or a repeat (2)
+    pub fn action(&self, code: u16, value: i32) -> Option<Key> {
+        if value == 1 { self.get(code) } else { None }
+    }
+
+    /// Codes mapped to `key`, or to any action when `None`
+    pub fn codes(&self, key: Option<Key>) -> impl Iterator<Item = u16> + '_ {
+        self.0.iter().filter(move |&&(_, k)| key.is_none_or(|want| want == k)).map(|&(c, _)| c)
+    }
+}
+
 /// Power held right now (the keys sit on two input devices: the combo for a
 /// screenshot needs both)
 static POWER_DOWN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -127,16 +190,17 @@ impl ThreeFingerSwipe {
 
 #[cfg(feature = "native")]
 pub fn listen<F: Fn(Key) + Send + Sync + Clone + 'static>(on_key: F) {
-    use crate::evdev_lite::{enumerate, EV_KEY, KEY_A, KEY_APPSELECT, KEY_BACK, KEY_HOME, KEY_HOMEPAGE, KEY_MENU, KEY_POWER, KEY_VOLUMEDOWN, KEY_VOLUMEUP};
+    use crate::evdev_lite::{enumerate, EV_KEY, KEY_A, KEY_POWER, KEY_VOLUMEDOWN, KEY_VOLUMEUP};
     touch_activity();
+    let nav = std::sync::Arc::new(NavMap::parse(&std::fs::read_to_string(NAV_CONF).unwrap_or_default()));
     let (mut home, mut back) = (false, false);
     for mut dev in enumerate() {
         // a keyboard's Home is a text key, not the phone's
         if !dev.has_key(KEY_A) {
-            home |= dev.has_key(KEY_HOME) || dev.has_key(KEY_HOMEPAGE);
-            back |= dev.has_key(KEY_BACK);
+            home |= nav.codes(Some(Key::Home)).any(|c| dev.has_key(c));
+            back |= nav.codes(Some(Key::Back)).any(|c| dev.has_key(c));
         }
-        if !(dev.has_key(KEY_VOLUMEUP) || dev.has_key(KEY_VOLUMEDOWN) || dev.has_key(KEY_POWER) || dev.has_key(KEY_HOME) || dev.has_key(KEY_HOMEPAGE) || dev.has_key(KEY_BACK) || dev.has_key(KEY_MENU) || dev.has_key(KEY_APPSELECT)) {
+        if !(dev.has_key(KEY_VOLUMEUP) || dev.has_key(KEY_VOLUMEDOWN) || dev.has_key(KEY_POWER) || nav.codes(None).any(|c| dev.has_key(c))) {
             // Touchscreen and the rest: track activity + 3-finger swipe-down screenshot
             let on_touch = on_key.clone();
             let _ = std::thread::Builder::new().name("touch-watch".into()).spawn(move || {
@@ -154,6 +218,7 @@ pub fn listen<F: Fn(Key) + Send + Sync + Clone + 'static>(on_key: F) {
             continue;
         }
         let on_key = on_key.clone();
+        let nav = nav.clone();
         // Power: short press on release, long press after 600 ms held
         let held = &POWER_HELD;
         let _ = std::thread::Builder::new().name("keys".into()).spawn(move || loop {
@@ -215,10 +280,11 @@ pub fn listen<F: Fn(Key) + Send + Sync + Clone + 'static>(on_key: F) {
                 match ev.code {
                     KEY_VOLUMEUP => on_key(Key::VolumeUp),
                     KEY_VOLUMEDOWN => on_key(Key::VolumeDown),
-                    KEY_HOME | KEY_HOMEPAGE if ev.value == 1 => on_key(Key::Home),
-                    KEY_BACK if ev.value == 1 => on_key(Key::Back),
-                    KEY_MENU | KEY_APPSELECT if ev.value == 1 => on_key(Key::Recents),
-                    _ => {}
+                    code => {
+                        if let Some(k) = nav.action(code, ev.value) {
+                            on_key(k);
+                        }
+                    }
                 }
             }
         });
@@ -231,7 +297,7 @@ pub fn listen<F: Fn(Key) + Send + Sync + Clone + 'static>(_on_key: F) {}
 
 #[cfg(test)]
 mod tests {
-    use super::ThreeFingerSwipe;
+    use super::{Key, NavMap, ThreeFingerSwipe};
     const EV_SYN: u16 = 0x00;
     const EV_KEY: u16 = 0x01;
     const EV_ABS: u16 = 0x03;
@@ -294,6 +360,28 @@ mod tests {
         assert!(!s.feed(EV_KEY, 330, 0, 4000));
         assert!(!touch_down(&mut s, &[(7, 400), (8, 400), (9, 400)], 4100));
         assert!(touch_move(&mut s, &[650, 650, 650], 4150));
+    }
+
+    #[test]
+    fn nav_keys_act_on_press_only() {
+        let map = NavMap::default();
+        assert_eq!(map.action(158, 1), Some(Key::Back));
+        assert_eq!(map.action(172, 1), Some(Key::Home));
+        assert_eq!(map.action(0x244, 1), Some(Key::Recents));
+        assert_eq!(map.action(158, 0), None);
+        assert_eq!(map.action(158, 2), None);
+        assert_eq!(map.action(30, 1), None);
+    }
+
+    #[test]
+    fn nav_conf_adds_changes_and_removes_keys() {
+        let map = NavMap::parse("# Search is recents\n217 = recents\n139=back  # menu\n0x244 = none\n114 = home\nfoo = back\n102 = jump\n");
+        assert_eq!(map.get(217), Some(Key::Recents));
+        assert_eq!(map.get(139), Some(Key::Back));
+        assert_eq!(map.get(0x244), None);
+        assert_eq!(map.get(114), None);
+        assert_eq!(map.get(102), Some(Key::Home));
+        assert!(map.codes(Some(Key::Back)).any(|c| c == 139));
     }
 
     #[test]

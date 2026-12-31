@@ -90,6 +90,29 @@ cable.
 11. Camera
 12. Deep sleep
 
+#### Physical navigation keys
+
+The shell reads these keys from any input device, on the press only:
+
+| evdev code | Action |
+|---|---|
+| `KEY_BACK` (158) | Back |
+| `KEY_HOME` (102), `KEY_HOMEPAGE` (172) | Home |
+| `KEY_MENU` (139), `KEY_APPSELECT` (0x244) | Recent apps |
+
+A device whose keys send other codes ships `/etc/cheip/navkeys.conf` in its
+package: one `code = back|home|recents|none` per line, code in decimal or
+`0x` hex (`evtest` shows it). The file adds to the table above; `none`
+turns a key off. Power and volume can't be remapped.
+
+    217 = recents   # KEY_SEARCH
+    139 = back
+
+When the phone has a Home and a Back key at the start of the shell, Settings
+> System navigation offers "Hardware keys": no on-screen buttons, gesture
+bar or edge swipes. The shell reads the keys itself and does not pass them
+to apps. Restart `cheip-shell` after editing the file.
+
 Write each fix as a kernel patch in `devices/<codename>/kernel/`, numbered,
 with a header saying what it does and why. Generic fixes also go to the
 upstream mailing lists.
