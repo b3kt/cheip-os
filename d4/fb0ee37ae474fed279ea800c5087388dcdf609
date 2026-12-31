@@ -1,0 +1,21 @@
+devices/xiaomi-tissot/README.md
+  s_d7b3cb159c2eab::t_8c06e937ebd4f5 15-16,26
+devices/xiaomi-tissot/device.json
+  s_d7b3cb159c2eab::t_99b70f639c4e2c 12,14-15,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d4fb0ee37ae474fed279ea800c5087388dcdf609",
+  "prompts": {},
+  "sessions": {
+    "s_d7b3cb159c2eab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0a725a6f-7215-4de4-be1e-8a4f433a98e5",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "b3kt <subekti.cahyo@hotmail.com>"
+    }
+  }
+}
