@@ -1,0 +1,28 @@
+devices/xiaomi-tissot/kernel/0002-arm64-dts-tissot-front-camera.patch
+  s_9215b3d41878c4::t_aa104a6823e66a 10,13,24-28,32,47
+  s_9215b3d41878c4::t_bf1782268810af 1-9,11-12,14-23,29-31,33-46,48-88
+devices/xiaomi-tissot/kernel/config-additions
+  s_9215b3d41878c4::t_bf1782268810af 1
+devices/xiaomi-tissot/kernel/0001-media-i2c-add-samsung-s5k5e8.patch
+  s_9215b3d41878c4::t_bf1782268810af 1-1291
+devices/xiaomi-tissot/build/prepare-aports.sh
+  s_9215b3d41878c4::t_eef1bf1d0b41eb 1-35
+devices/xiaomi-tissot/pkg/APKBUILD
+  s_9215b3d41878c4::t_13020b1fd381cd 4-5,9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "71d9c830d23e83624dfb9cdd5abcb42398e948b4",
+  "prompts": {},
+  "sessions": {
+    "s_9215b3d41878c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9d21d13-688d-444c-b789-7abbbb83dd27",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "b3kt <subekti.cahyo@hotmail.com>"
+    }
+  }
+}
