@@ -1,0 +1,19 @@
+.github/workflows/lk2nd-tissot.yml
+  s_9215b3d41878c4::t_20d9a0a6c50863 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fdf2f3bce7ff1521875152705f3ddae3aa855178",
+  "prompts": {},
+  "sessions": {
+    "s_9215b3d41878c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9d21d13-688d-444c-b789-7abbbb83dd27",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "b3kt <subekti.cahyo@hotmail.com>"
+    }
+  }
+}
