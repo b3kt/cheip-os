@@ -31,5 +31,9 @@ t = re.sub(r'sha512sums="[^"]*"', 'sha512sums=""', t, flags=re.S)
 open(a, "w").write(t)
 PY
 
+# the chroot takes its channel (edge, or systemd-edge) from the device and UI:
+# set them first, or the build's later steps refuse the chroot made here
+pmbootstrap config device qcom-msm8953
+pmbootstrap config ui cheip
 pmbootstrap checksum linux-postmarketos-qcom-msm8953
 echo "prepared: $KDIR"
