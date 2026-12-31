@@ -35,5 +35,7 @@ PY
 # set them first, or the build's later steps refuse the chroot made here
 pmbootstrap config device qcom-msm8953
 pmbootstrap config ui cheip
-pmbootstrap checksum linux-postmarketos-qcom-msm8953
+# the kernel source is a big download: try twice, and show why it failed
+pmbootstrap checksum linux-postmarketos-qcom-msm8953 || { sleep 60; pmbootstrap checksum linux-postmarketos-qcom-msm8953; } ||
+	{ tail -n 80 "$(pmbootstrap config work)/log.txt"; exit 1; }
 echo "prepared: $KDIR"
