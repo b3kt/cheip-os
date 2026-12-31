@@ -7,8 +7,21 @@
   "pmos_device": "qcom-msm8953",
   "status": "port",
   "maintainer": "b3kt",
-  "works": [],
-  "missing": ["display", "touch", "usb", "wifi", "bluetooth", "audio", "modem", "camera", "charging", "gpu", "suspend"],
+  "works": [
+    "display",
+    "touch",
+    "usb",
+    "wifi",
+    "charging"
+  ],
+  "missing": [
+    "bluetooth",
+    "audio",
+    "modem",
+    "camera",
+    "gpu",
+    "suspend"
+  ],
   "install": "fastboot",
-  "notes": "Generic postmarketOS port qcom-msm8953, booted by lk2nd. Nothing tested on the phone yet: everything is listed as missing until checked."
+  "notes": "Generic postmarketOS port qcom-msm8953 (kernel 7.1.3), booted by lk2nd in the boot slot, system on userdata. Checked on a real Mi A1 with Cheip OS 0.6.48: the screen shows after the tissot-screen service blanks and unblanks it before the shell starts, SSH over USB, Wi-Fi with a default route, touch, charging. Camera does not work: the S5K5E8 front camera patches build, but that kernel has not been booted, and no mainline driver was found for the rear sensors. Everything else in missing is untested, not known broken."
 }
