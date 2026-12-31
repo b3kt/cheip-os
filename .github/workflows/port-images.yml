@@ -10,7 +10,7 @@ name: Port images
 
 on:
   push:
-    branches: [tissot-port]
+    branches: [port/xiaomi-tissot]
   workflow_dispatch:
     inputs:
       devices:
