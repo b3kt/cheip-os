@@ -1,0 +1,31 @@
+name: lk2nd for Mi A1 (tissot)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [lk2nd-tissot]
+
+permissions:
+  contents: read
+
+jobs:
+  lk2nd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build lk2nd msm8953
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q gcc-arm-none-eabi device-tree-compiler libfdt-dev
+          git clone --depth 1 https://github.com/msm8916-mainline/lk2nd lk2nd
+          cd lk2nd
+          git apply ../lk/cheip-sd.patch
+          make TOOLCHAIN_PREFIX=arm-none-eabi- lk2nd-msm8953 -j"$(nproc)"
+          mkdir -p ../out
+          cp build-lk2nd-msm8953/lk2nd.img ../out/
+          git rev-parse HEAD > ../out/lk2nd-commit.txt
+          cd ../out && sha256sum lk2nd.img > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lk2nd-msm8953
+          path: out/
