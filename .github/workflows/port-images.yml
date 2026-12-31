@@ -260,3 +260,18 @@ jobs:
           # the manifest last: an installer never sees pieces that are not there yet
           gh release upload ports "$DEV-manifest.json" --clobber
           echo "::notice::$DEV images ($VER) in the release ports"
+      # a device that patches its kernel: publish the packages built here,
+      # so a phone already installed can take them without a reflash
+      - name: Kernel packages into the release
+        if: env.DEV == 'xiaomi-tissot'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p pkgs
+          # only locally built packages are under $WORK/packages
+          sudo find "$WORK/packages" -path '*/aarch64/*' \( -name 'linux-postmarketos-qcom-msm8953-[0-9]*.apk' -o -name "cheip-device-$DEV-[0-9]*.apk" \) -exec cp {} pkgs/ \;
+          ls -l pkgs
+          ls pkgs/linux-postmarketos-qcom-msm8953-*.apk >/dev/null 2>&1 || { echo "::error::the patched kernel was not built here"; exit 1; }
+          tar -C pkgs -cf "$DEV-packages.tar" .
+          sha256sum "$DEV-packages.tar" > "$DEV-packages.sha256"
+          gh release upload ports "$DEV-packages.tar" "$DEV-packages.sha256" --clobber
