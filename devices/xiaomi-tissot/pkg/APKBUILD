@@ -1,12 +1,13 @@
 # Maintainer: b3kt <b3kt@users.noreply.github.com>
 pkgname=cheip-device-xiaomi-tissot
 pkgver=0.1.0
-pkgrel=0
-pkgdesc="Cheip OS on the Mi A1 (tissot): screen on at boot"
+pkgrel=1
+pkgdesc="Cheip OS on the Mi A1 (tissot): screen on at boot, camera libraries"
 url="https://github.com/cheipstudio-cmyk/cheip-os"
 arch="noarch"
 license="GPL-3.0-or-later"
-depends="cheip-shell postmarketos-ui-cheip openrc"
+depends="cheip-shell postmarketos-ui-cheip openrc
+	libcamera libcamera-gstreamer libcamera-ipa"
 install="$pkgname.post-install $pkgname.post-upgrade"
 source="tissot-screen.initd"
 options="!check"

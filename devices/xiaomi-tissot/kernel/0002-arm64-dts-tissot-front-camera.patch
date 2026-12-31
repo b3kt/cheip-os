@@ -1,0 +1,88 @@
+From: Andrii Cherniavskyi <chernyav.a@gmail.com>
+Subject: [PATCH] arm64: dts: qcom: msm8953-xiaomi-tissot: front camera
+
+Enable CAMSS and CCI and describe the S5K5E8 front camera on CSIPHY2.
+Wiring from https://github.com/msm8953-mainline/linux/pull/257, with the
+compatible of the pull/266 driver.
+
+---
+diff --git a/arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dts b/arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dts
+index 8ba7982..ebc1859 100644
+--- a/arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dts
++++ b/arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dts
+@@ -271,6 +271,18 @@
+ 		bias-disable;
+ 		output-low;
+ 	};
++
++	cam_front_reset_default: cam-front-reset-default-state {
++		pins = "gpio129";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++};
++
++/* the front camera's core supply */
++&pm8953_l23 {
++	regulator-min-microvolt = <1200000>;
+ };
+ 
+ &uart_0 {
+@@ -288,3 +300,56 @@
+ 	qcom,mbhc-vthreshold-high = <91 259 488 488 488>;
+ 	qcom,mbhc-vthreshold-low = <91 259 488 488 488>;
+ };
++
++&camss {
++	vdda-supply = <&pm8953_s3>;
++
++	status = "okay";
++
++	ports {
++		port@2 {
++			reg = <2>;
++
++			csiphy2_ep: endpoint {
++				clock-lanes = <7>;
++				data-lanes = <0 1>;
++				remote-endpoint = <&front_cam_ep>;
++			};
++		};
++	};
++};
++
++&cci {
++	status = "okay";
++};
++
++&cci_i2c1 {
++	camera@2d {
++		compatible = "samsung,s5k5e8";
++		reg = <0x2d>;
++
++		clocks = <&gcc GCC_CAMSS_MCLK1_CLK>;
++		assigned-clocks = <&gcc GCC_CAMSS_MCLK1_CLK>;
++		assigned-clock-rates = <24000000>;
++
++		reset-gpios = <&tlmm 129 GPIO_ACTIVE_LOW>;
++
++		pinctrl-0 = <&camss_mclk1_default>, <&cam_front_reset_default>;
++		pinctrl-names = "default";
++
++		vdda-supply = <&pm8953_l22>;
++		vddd-supply = <&pm8953_l23>;
++		vddio-supply = <&pm8953_l6>;
++
++		orientation = <0>;
++		rotation = <90>;
++
++		port {
++			front_cam_ep: endpoint {
++				data-lanes = <1 2>;
++				link-frequencies = /bits/ 64 <420000000>;
++				remote-endpoint = <&csiphy2_ep>;
++			};
++		};
++	};
++};
