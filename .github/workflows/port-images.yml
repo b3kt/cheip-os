@@ -9,6 +9,8 @@
 name: Port images
 
 on:
+  push:
+    branches: [tissot-port]
   workflow_dispatch:
     inputs:
       devices:
@@ -33,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       - id: m
         env:
-          DEVS: ${{ inputs.devices }}
+          DEVS: ${{ inputs.devices || 'xiaomi-tissot' }}
         run: |
           # only plain codenames
           list=$(printf '%s\n' $DEVS | grep -E '^[a-z0-9-]+$' | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
