@@ -1,0 +1,19 @@
+devices/xiaomi-tissot/build/prepare-aports.sh
+  s_9215b3d41878c4::t_5057de4abeb248 38-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f9e7a5e32fa6c082a0a10c550f34e0f95e749018",
+  "prompts": {},
+  "sessions": {
+    "s_9215b3d41878c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9d21d13-688d-444c-b789-7abbbb83dd27",
+        "model": "unknown"
+      },
+      "human_author": "b3kt <subekti.cahyo@hotmail.com>"
+    }
+  }
+}
