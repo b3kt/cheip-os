@@ -10,9 +10,6 @@ pub struct Ai {
 }
 
 impl Ai {
-    pub fn ready(&self) -> bool {
-        !self.key.trim().is_empty()
-    }
 
     /// One question with the code around it; the answer as text
     pub fn ask(&self, system: &str, question: &str) -> Result<String, String> {

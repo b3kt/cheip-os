@@ -337,7 +337,7 @@ component Login inherits Rectangle {
         else if (Nova.auth == 3) { Nova.password(f.text); }
     }
     Flickable {
-        viewport-height: col.preferred-height + 80px;
+        content-height: col.preferred-height + 80px;
         col := VerticalLayout {
             width: min(parent.width - 56px, 480px); x: (parent.width - self.width) / 2;
             alignment: start; spacing: 12px; padding-top: root.height < 500px ? 40px : 56px;
@@ -475,11 +475,11 @@ component ChatList inherits Rectangle {
     property <length> top: (root.searching ? 94px : 148px) + (Nova.error != "" ? 58px : 0px);
     cl := Flickable {
         y: root.top; height: parent.height - root.top;
-        viewport-height: Nova.chats.length * 76px + 96px;
+        content-height: Nova.chats.length * 76px + 96px;
         // only the rows near the screen are drawn: a long list stays light
         for c[i] in Nova.chats: ChatRowView {
             y: i * 76px; width: cl.width; c: c;
-            visible: self.y + 76px > -cl.viewport-y - 200px && self.y < -cl.viewport-y + cl.height + 200px;
+            visible: self.y + 76px > -cl.content-y - 200px && self.y < -cl.content-y + cl.height + 200px;
             open => { Nova.open(c.id); }
         }
     }
@@ -741,18 +741,18 @@ component Chat inherits Rectangle {
     property <bool> stick: true;
     property <bool> prepending;
     property <length> last-h;
-    property <length> vh: lv.viewport-height;
+    property <length> vh: lv.content-height;
     changed vh => {
-        if (root.prepending) { lv.viewport-y = lv.viewport-y - (root.vh - root.last-h); root.prepending = false; }
-        else if (root.stick) { lv.viewport-y = min(0px, lv.height - root.vh); }
+        if (root.prepending) { lv.content-y = lv.content-y - (root.vh - root.last-h); root.prepending = false; }
+        else if (root.stick) { lv.content-y = min(0px, lv.height - root.vh); }
         root.last-h = root.vh;
     }
     property <length> lh: lv.height;
-    changed lh => { if (root.stick) { lv.viewport-y = min(0px, lv.height - root.vh); } }
+    changed lh => { if (root.stick) { lv.content-y = min(0px, lv.height - root.vh); } }
     property <int> jd: Nova.jump-done;
-    changed jd => { root.stick = false; lv.viewport-y = max(min(0px, lv.height - root.vh), min(0px, -(Nova.jump-y + mcol.y) + lv.height / 3)); }
+    changed jd => { root.stick = false; lv.content-y = max(min(0px, lv.height - root.vh), min(0px, -(Nova.jump-y + mcol.y) + lv.height / 3)); }
     property <int> gen: Nova.bottom-gen;
-    changed gen => { root.stick = true; lv.viewport-y = min(0px, lv.height - root.vh); }
+    changed gen => { root.stick = true; lv.content-y = min(0px, lv.height - root.vh); }
     // the top: who, or what to do with the chosen messages
     Rectangle {
         y: 0; height: 92px; background: Ink.bg;
@@ -781,8 +781,8 @@ component Chat inherits Rectangle {
     }
     lv := Flickable {
         y: 92px; height: parent.height - 92px - bar.height;
-        viewport-height: max(self.height, mcol.preferred-height);
-        flicked => { root.stick = self.viewport-y <= self.height - self.viewport-height + 48px; }
+        content-height: max(self.height, mcol.preferred-height);
+        flicked => { root.stick = self.content-y <= self.height - self.content-height + 48px; }
         mcol := VerticalLayout {
             // few messages sit at the bottom, next to the box you write in
             y: max(0px, lv.height - self.preferred-height); width: lv.width;
@@ -831,7 +831,7 @@ component Chat inherits Rectangle {
             IconBtn { x: parent.width - 52px; y: 4px; icon: Ph.x; size: 18px; tint: Ink.muted; clicked => { Nova.reply-id = 0; } }
         }
         if root.keys: Flickable {
-            y: root.reply-h; height: root.keys-h; viewport-height: Nova.keyboard.length * 46px + 8px;
+            y: root.reply-h; height: root.keys-h; content-height: Nova.keyboard.length * 46px + 8px;
             for r[ri] in Nova.keyboard: Rectangle {
                 x: 8px; y: 6px + ri * 46px; width: parent.width - 16px; height: 40px;
                 for b[ci] in r.items: Rectangle {
@@ -1032,10 +1032,10 @@ component ChatPicker inherits Rectangle {
     }
     pl := Flickable {
         y: root.top; height: parent.height - root.top;
-        viewport-height: Nova.all-chats.length * 76px + 24px;
+        content-height: Nova.all-chats.length * 76px + 24px;
         for c[i] in Nova.all-chats: ChatRowView {
             y: i * 76px; width: pl.width; c: c;
-            visible: self.y + 76px > -pl.viewport-y - 200px && self.y < -pl.viewport-y + pl.height + 200px;
+            visible: self.y + 76px > -pl.content-y - 200px && self.y < -pl.content-y + pl.height + 200px;
             open => { Nova.pick(c.id); }
         }
     }
@@ -1064,10 +1064,10 @@ component NewChat inherits Rectangle {
     Text { x: 20px; y: root.top; text: @tr("Contacts"); color: Ink.muted; font-family: Ink.body; font-size: 13px; font-weight: 700; }
     cl := Flickable {
         y: root.top + 24px; height: parent.height - root.top - 24px;
-        viewport-height: Nova.contacts.length * 76px + 24px;
+        content-height: Nova.contacts.length * 76px + 24px;
         for c[i] in Nova.contacts: ChatRowView {
             y: i * 76px; width: cl.width; c: c;
-            visible: self.y + 76px > -cl.viewport-y - 200px && self.y < -cl.viewport-y + cl.height + 200px;
+            visible: self.y + 76px > -cl.content-y - 200px && self.y < -cl.content-y + cl.height + 200px;
             open => { Nova.open-user(c.id); }
         }
     }
@@ -1187,7 +1187,7 @@ export component NovaApp inherits Rectangle {
         TouchArea { }
         property <length> side: min(self.width, 480px);
         Flickable {
-            viewport-height: pc.preferred-height + 40px;
+            content-height: pc.preferred-height + 40px;
             pc := VerticalLayout {
                 alignment: start;
                 Rectangle {

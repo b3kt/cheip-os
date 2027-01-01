@@ -246,30 +246,6 @@ pub fn apply_frame_rate(ui: &AppWindow, st: &State) {
     i_slint_backend_linuxkms::set_frame_rate(cur);
 }
 
-/// The graphics clock at its top step now (MHz), from devfreq or kgsl
-fn gpu_max_label() -> String {
-    let rd = |p: &str| std::fs::read_to_string(p).ok().and_then(|v| v.trim().parse::<u64>().ok());
-    let mut hz = None;
-    if let Ok(dir) = std::fs::read_dir("/sys/class/devfreq") {
-        for d in dir.flatten() {
-            let p = d.path();
-            let name = std::fs::read_to_string(p.join("name")).unwrap_or_default();
-            let tag = format!("{name}{}", p.display()).to_lowercase();
-            if tag.contains("gpu") || tag.contains("kgsl") || tag.contains("adreno") {
-                hz = rd(&p.join("max_freq").to_string_lossy());
-                break;
-            }
-        }
-    }
-    if hz.is_none() {
-        hz = rd("/sys/class/kgsl/kgsl-3d0/max_gpuclk");
-    }
-    match hz {
-        Some(h) if h > 0 => format!("graphics top now {} MHz", h / 1_000_000),
-        _ => "graphics top speed not reported".into(),
-    }
-}
-
 /// The processor's sleep states deeper than the plain wait (state0): their
 /// names, empty when the kernel of this phone has none
 fn idle_states() -> Vec<String> {
@@ -287,11 +263,6 @@ fn gpu_oc_available() -> bool {
     ["qcom-msm8926-microsoft-superman-lte.dtb", "qcom-msm8926-microsoft-tesla.dtb", "qcom-msm8226-microsoft-dempsey.dtb", "qcom-msm8226-microsoft-makepeace.dtb"]
         .iter()
         .any(|d| std::path::Path::new("/boot").join(d).exists())
-}
-
-/// Graphics overclock armed: the helper's flag (live), the pref (demo)
-fn gpu_oc_on(st: &State) -> bool {
-    if st.live { std::path::Path::new("/var/lib/cheip/oc-gpu").exists() } else { pb(st, "gpu_oc", false) }
 }
 
 /// The chosen top speed (kHz): the saved one, else the top normal step

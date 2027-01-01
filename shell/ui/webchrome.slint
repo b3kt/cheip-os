@@ -65,7 +65,7 @@ export component WebTop inherits Rectangle {
     property <length> tw: max(96px, min(240px, (root.width - 16px - 52px) / max(1, WebG.tabs.length)));
     Flickable {
         x: 8px; y: 6px; width: root.width - 16px - 48px; height: 38px;
-        viewport-width: max(self.width, WebG.tabs.length * root.tw);
+        content-width: max(self.width, WebG.tabs.length * root.tw);
         for t[i] in WebG.tabs: Rectangle {
             x: i * root.tw; width: root.tw - 4px; height: 38px;
             border-top-left-radius: 14px; border-top-right-radius: 14px;
@@ -142,7 +142,7 @@ export component WebAddress inherits Rectangle {
     property <length> bm-h: WebG.bookmarks.length > 0 ? 52px : 0px;
     if WebG.bookmarks.length > 0: Flickable {
         x: 0; y: 92px; width: parent.width; height: 48px;
-        viewport-width: bmrow.preferred-width + 24px;
+        content-width: bmrow.preferred-width + 24px;
         bmrow := HorizontalLayout {
             x: 12px; height: 40px; y: 4px; spacing: 8px;
             for b[i] in WebG.bookmarks: Rectangle {
@@ -161,7 +161,7 @@ export component WebAddress inherits Rectangle {
     }
     Flickable {
         y: 96px + root.bm-h; height: parent.height - self.y;
-        viewport-height: WebG.suggestions.length * 64px + 16px;
+        content-height: WebG.suggestions.length * 64px + 16px;
         for s[i] in WebG.suggestions: Rectangle {
             y: i * 64px; height: 64px; width: parent.width;
             background: st.pressed ? Theme.on-surface.with-alpha(0.08) : transparent;
@@ -190,7 +190,7 @@ export component WebTabs inherits Rectangle {
     property <length> cw: (root.width - 44px) / 2;
     Flickable {
         y: 96px; height: parent.height - 96px - 88px;
-        viewport-height: ceil(WebG.tabs.length / 2) * 172px + 12px;
+        content-height: ceil(WebG.tabs.length / 2) * 172px + 12px;
         for t[i] in WebG.tabs: Rectangle {
             x: 16px + mod(i, 2) * (root.cw + 12px); y: floor(i / 2) * 172px;
             width: root.cw; height: 160px; border-radius: 22px;

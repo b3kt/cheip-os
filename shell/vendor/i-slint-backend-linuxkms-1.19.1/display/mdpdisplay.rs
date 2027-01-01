@@ -320,6 +320,7 @@ impl MdpDisplay {
                 drm::buffer::DrmFourcc::try_from(egl_config.native_visual())
                     == Ok(drm::buffer::DrmFourcc::Xrgb8888)
             }
+            #[allow(unreachable_patterns)]
             _ => false,
         }
     }

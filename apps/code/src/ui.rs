@@ -102,7 +102,7 @@ fn spans_of(text: &str, lang: Lang, state: &mut u8) -> Vec<CodeSpan> {
     let c: Vec<char> = text.chars().map(|x| if x == '\t' { ' ' } else { x }).collect();
     let mut out = Vec::new();
     let mut at = 0;
-    let mut put = |a: usize, b: usize, k: i32, out: &mut Vec<CodeSpan>| {
+    let put = |a: usize, b: usize, k: i32, out: &mut Vec<CodeSpan>| {
         if b > a {
             let t: String = c[a..b].iter().collect();
             if k != 0 || !t.trim().is_empty() {
@@ -1160,7 +1160,7 @@ pub fn demo(ui: &Win, mode: &str) {
         "term" => {
             g.set_panel(2);
             let sw = st();
-            let mut s = sw.borrow_mut();
+            let s = sw.borrow_mut();
             let mut sc = term::Screen::new(52, 18);
             let mut p = vte::Parser::new();
             p.advance(&mut sc, b"\x1b[1;32mcheip@cheip\x1b[0m:\x1b[1;34m~/Code/weather-bot\x1b[0m$ cargo run -q\r\nIt is 7.4 \xc2\xb0C outside\r\nMon\r\nTue\r\nWed\r\n\x1b[1;32mcheip@cheip\x1b[0m:\x1b[1;34m~/Code/weather-bot\x1b[0m$ uname -sm\r\nLinux armv7l\r\n\x1b[1;32mcheip@cheip\x1b[0m:\x1b[1;34m~/Code/weather-bot\x1b[0m$ ls\r\n\x1b[1;34msrc\x1b[0m  Cargo.toml  README.md  \x1b[1;32mdeploy.sh\x1b[0m\r\n\x1b[1;32mcheip@cheip\x1b[0m:\x1b[1;34m~/Code/weather-bot\x1b[0m$ ");
@@ -1179,7 +1179,7 @@ fn set_answer(g: &CodeG, text: &str) {
     let mut parts: Vec<CodeAiPart> = Vec::new();
     let mut buf = String::new();
     let mut code = false;
-    let mut flush = |buf: &mut String, code: bool, parts: &mut Vec<CodeAiPart>| {
+    let flush = |buf: &mut String, code: bool, parts: &mut Vec<CodeAiPart>| {
         let t = buf.trim_matches('\n').to_string();
         if !t.trim().is_empty() {
             let t = if code { t } else { t.replace('`', "") };

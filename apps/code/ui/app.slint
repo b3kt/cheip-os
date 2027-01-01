@@ -125,7 +125,7 @@ global Syn {
     out property <color> punct: Theme.dark ? #c0caf5 : #4a4f59;
     out property <color> mac: Theme.dark ? #e0af68 : #8a5a00;
     out property <color> cons: Theme.dark ? #bb9af7 : #6b3fb5;
-    pure function of(k: int) -> color {
+    public pure function of(k: int) -> color {
         return k == 1 ? kw : k == 2 ? str : k == 3 ? com : k == 4 ? num : k == 5 ? ty : k == 6 ? punct : k == 7 ? mac : k == 8 ? cons : Theme.on-surface;
     }
 }
@@ -176,7 +176,7 @@ component Editor inherits Rectangle {
     property <length> gw: gutter-probe.preferred-width + 18px;
     probe := Text { visible: false; text: "0000000000"; font-family: "JetBrains Mono"; font-size: CodeG.font-size * 1px; }
     gutter-probe := Text { visible: false; text: CodeG.total >= 10000 ? "00000" : CodeG.total >= 1000 ? "0000" : "000"; font-family: "JetBrains Mono"; font-size: CodeG.font-size * 0.85px; }
-    property <int> first: floor(-fl.viewport-y / root.lh);
+    property <int> first: floor(-fl.content-y / root.lh);
     property <int> shown: ceil(fl.height / root.lh) + 1;
     changed first => { CodeG.view(root.first, root.shown); }
     changed shown => { CodeG.view(root.first, root.shown); }
@@ -185,27 +185,27 @@ component Editor inherits Rectangle {
     property <int> rg: CodeG.reveal-gen;
     changed rg => {
         let y = CodeG.reveal-line * root.lh;
-        if (y < -fl.viewport-y + root.lh || y > -fl.viewport-y + fl.height - 2 * root.lh) {
-            fl.viewport-y = max(fl.height - fl.viewport-height, min(0px, -y + fl.height / 3));
+        if (y < -fl.content-y + root.lh || y > -fl.content-y + fl.height - 2 * root.lh) {
+            fl.content-y = max(fl.height - fl.content-height, min(0px, -y + fl.height / 3));
         }
         let x = CodeG.cur-col * root.cw;
-        if (x < -fl.viewport-x || x > -fl.viewport-x + fl.width - root.gw - 3 * root.cw) {
-            fl.viewport-x = max(min(0px, fl.width - fl.viewport-width), min(0px, -x + (fl.width - root.gw) / 2));
+        if (x < -fl.content-x || x > -fl.content-x + fl.width - root.gw - 3 * root.cw) {
+            fl.content-x = max(min(0px, fl.width - fl.content-width), min(0px, -x + (fl.width - root.gw) / 2));
         }
     }
     fl := Flickable {
-        viewport-height: max(self.height, CodeG.total * root.lh + root.lh * 4);
-        viewport-width: max(self.width, root.gw + CodeG.longest * root.cw + 40px);
+        content-height: max(self.height, CodeG.total * root.lh + root.lh * 4);
+        content-width: max(self.width, root.gw + CodeG.longest * root.cw + 40px);
         // the selection
         for s in CodeG.sel: Rectangle {
             x: root.gw + s.c0 * root.cw; y: s.n * root.lh;
-            width: s.c1 < 0 ? max(root.cw, fl.viewport-width - self.x) : max(2px, (s.c1 - s.c0) * root.cw);
+            width: s.c1 < 0 ? max(root.cw, fl.content-width - self.x) : max(2px, (s.c1 - s.c0) * root.cw);
             height: root.lh; background: Theme.primary.with-alpha(0.25);
         }
         // the line of the cursor
-        Rectangle { x: 0; y: CodeG.cur-line * root.lh; width: fl.viewport-width; height: root.lh; background: Theme.on-surface.with-alpha(0.05); }
+        Rectangle { x: 0; y: CodeG.cur-line * root.lh; width: fl.content-width; height: root.lh; background: Theme.on-surface.with-alpha(0.05); }
         for l in CodeG.lines: Rectangle {
-            y: l.n * root.lh; height: root.lh; x: 0; width: fl.viewport-width;
+            y: l.n * root.lh; height: root.lh; x: 0; width: fl.content-width;
             if l.diag > 0: Rectangle {
                 x: 2px; y: (root.lh - 6px) / 2; width: 6px; height: 6px; border-radius: 3px;
                 background: l.diag == 2 ? #e5484d : #e5a000;
@@ -251,7 +251,7 @@ component Editor inherits Rectangle {
         x: 0; width: root.gw - 6px; background: Theme.surface;
         clip: true;
         Rectangle {
-            y: fl.viewport-y; height: fl.viewport-height;
+            y: fl.content-y; height: fl.content-height;
             for l in CodeG.lines: Text {
                 x: 0; width: root.gw - 14px; y: l.n * root.lh; height: root.lh;
                 horizontal-alignment: right; vertical-alignment: center;
@@ -290,7 +290,7 @@ component Editor inherits Rectangle {
 component CodeKeys inherits Rectangle {
     height: 44px; background: Theme.container;
     Flickable {
-        viewport-width: kr.preferred-width + 16px;
+        content-width: kr.preferred-width + 16px;
         kr := HorizontalLayout {
             x: 8px; spacing: 4px; padding-top: 4px; padding-bottom: 4px;
             for k in ["⇥", "←", "↑", "↓", "→", "{", "}", "(", ")", "[", "]", ";", ":", "=", "\"", "'", "<", ">", "/", "\\", "|", "&", "!", "_", "-", "+", "*", "#", "$", "`", "⤺", "⤻", "//"]: Rectangle {
@@ -338,7 +338,7 @@ component Terminal inherits Rectangle {
     Rectangle {
         y: parent.height - 48px; height: 48px; background: #1a1d22;
         Flickable {
-            viewport-width: tk.preferred-width + 12px;
+            content-width: tk.preferred-width + 12px;
             tk := HorizontalLayout {
                 x: 6px; spacing: 4px; padding-top: 6px; padding-bottom: 6px;
                 for k in ["Esc", "Tab", "Ctrl", "↑", "↓", "←", "→", "|", "~", "/", "-", "Paste"]: Rectangle {
@@ -395,7 +395,7 @@ export component CodeApp inherits Rectangle {
     // the open files
     tabs := Flickable {
         y: top.y + top.height; height: CodeG.tabs.length > 0 ? 40px : 0px;
-        viewport-width: tr.preferred-width + 16px;
+        content-width: tr.preferred-width + 16px;
         tr := HorizontalLayout {
             x: 8px; spacing: 6px; padding-bottom: 4px;
             for t[i] in CodeG.tabs: Rectangle {
@@ -450,7 +450,7 @@ export component CodeApp inherits Rectangle {
         }
         Flickable {
             y: 108px; height: parent.height - 108px;
-            viewport-height: CodeG.files.length * 44px + 16px;
+            content-height: CodeG.files.length * 44px + 16px;
             for f[i] in CodeG.files: Rectangle {
                 y: i * 44px; height: 44px; background: fa.pressed ? Theme.container-high : transparent;
                 Ic { x: 16px + f.depth * 18px; d: f.dir ? Icons.folder : Icons.doc; size: 20px; tint: f.dir ? Theme.primary : Theme.on-surface-variant; }
@@ -469,7 +469,7 @@ export component CodeApp inherits Rectangle {
         if CodeG.problems.length == 0: Text { x: 20px; y: 120px; text: @tr("No problems found"); color: Theme.on-surface-variant; font-family: Theme.body; font-size: 15px; }
         Flickable {
             y: 108px; height: parent.height - 108px;
-            viewport-height: CodeG.problems.length * 64px + 16px;
+            content-height: CodeG.problems.length * 64px + 16px;
             for p[i] in CodeG.problems: Rectangle {
                 y: i * 64px; height: 64px; background: pa.pressed ? Theme.container-high : transparent;
                 Rectangle { x: 18px; y: 18px; width: 10px; height: 10px; border-radius: 5px; background: p.error ? #e5484d : #e5a000; }
@@ -491,7 +491,7 @@ export component CodeApp inherits Rectangle {
             y: 56px; height: parent.height - 56px;
             Flickable {
                 x: 16px; y: 4px; width: parent.width - 32px; height: 40px;
-                viewport-width: qa.preferred-width;
+                content-width: qa.preferred-width;
                 qa := HorizontalLayout { spacing: 8px;
                     Chip { label: @tr("Fix the problems"); clicked => { CodeG.ai(1); } }
                     Chip { label: @tr("Explain"); clicked => { CodeG.ai(2); } }
@@ -503,7 +503,7 @@ export component CodeApp inherits Rectangle {
             IconBtn { x: parent.width - 58px; y: 54px; icon: Icons.send; tint: Theme.primary; clicked => { CodeG.ai(0); } }
             Flickable {
                 x: 16px; y: 112px; width: parent.width - 32px; height: parent.height - 112px - (CodeG.ai-has-code ? 56px : 8px);
-                viewport-height: al.preferred-height + 24px;
+                content-height: al.preferred-height + 24px;
                 al := VerticalLayout {
                     width: parent.width; spacing: 10px; alignment: start;
                     if CodeG.ai-busy: Text { text: @tr("Thinking…"); color: Theme.on-surface-variant; font-family: Theme.body; font-size: 15px; }
@@ -549,7 +549,7 @@ export component CodeApp inherits Rectangle {
         closed => { CodeG.panel = 0; }
         Flickable {
             y: 60px; height: parent.height - 60px;
-            viewport-height: sc.preferred-height + 20px;
+            content-height: sc.preferred-height + 20px;
             sc := VerticalLayout {
                 x: 16px; width: parent.width - 32px; spacing: 10px;
                 if CodeG.has-doc: HorizontalLayout { spacing: 8px;

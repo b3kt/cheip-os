@@ -63,6 +63,7 @@ impl GbmDisplay {
                 drm::buffer::DrmFourcc::try_from(egl_config.native_visual())
                     == Ok(self.surface_format)
             }
+            #[allow(unreachable_patterns)]
             _ => false,
         }
     }

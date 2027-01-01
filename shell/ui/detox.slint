@@ -185,7 +185,7 @@ export component DetoxApp inherits Rectangle {
     Flickable {
         x: root.lw; width: root.width - root.lw;
         y: 28px; height: root.land ? root.height - 28px - 24px : root.height - 28px - 96px;
-        viewport-height: col.preferred-height + 24px;
+        content-height: col.preferred-height + 24px;
         col := VerticalLayout {
             x: 20px; width: parent.width - 40px; spacing: 0px;
             Rectangle { height: 20px; }
@@ -211,7 +211,7 @@ export component DetoxApp inherits Rectangle {
             Rectangle { height: 10px; }
             Flickable {
                 height: 148px;
-                viewport-width: DetoxG.styles.length * 112px;
+                content-width: DetoxG.styles.length * 112px;
                 for name[i] in DetoxG.styles: Rectangle {
                     x: i * 112px; width: 102px; height: 148px;
                     Rectangle {
@@ -325,7 +325,7 @@ export component DetoxApp inherits Rectangle {
         // the Done button (04/12)
         Flickable {
             y: 72px; height: sheet.panel-h - 72px - 96px;
-            viewport-height: DetoxG.apps.length * 60px + 16px;
+            content-height: DetoxG.apps.length * 60px + 16px;
             for a[i] in DetoxG.apps: Rectangle {
                 y: i * 60px; width: parent.width;
                 height: 60px;

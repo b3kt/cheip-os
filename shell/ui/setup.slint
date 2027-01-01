@@ -3,56 +3,6 @@ import { Setup, Clock, Settings } from "data.slint";
 import { Icon, Icons, PillButton } from "components.slint";
 import { TimePicker } from "clock.slint";
 
-// Quadrante circolare: 12 posizioni con selettore che scivola (come l'Orologio)
-component Dial inherits Rectangle {
-    in property <[string]> labels;
-    in property <int> selected;
-    in property <string> center-text;
-    in property <string> center-sub;
-    callback picked(int);
-    callback prev();
-    callback next();
-    property <length> c: self.width / 2;
-    property <length> rr: self.width * 0.38;
-    height: self.width;
-    border-radius: self.width / 2;
-    background: Theme.container-highest;
-    Path {
-        width: root.width; height: root.height;
-        viewbox-width: root.width / 1px; viewbox-height: root.height / 1px;
-        stroke: Theme.primary; stroke-width: 2px;
-        commands: "M " + root.c / 1px + " " + root.c / 1px + " L " + (root.c + root.rr * sin(root.selected * 30deg)) / 1px + " " + (root.c - root.rr * cos(root.selected * 30deg)) / 1px;
-    }
-    Rectangle {
-        x: root.c + root.rr * sin(root.selected * 30deg) - 23px; y: root.c - root.rr * cos(root.selected * 30deg) - 23px;
-        width: 46px; height: 46px; border-radius: 23px; background: Theme.primary;
-        animate x, y { duration: 320ms; easing: spring(0.3); }
-    }
-    for l[i] in root.labels: Rectangle {
-        x: root.c + root.rr * sin(i * 30deg) - 23px; y: root.c - root.rr * cos(i * 30deg) - 23px;
-        width: 46px; height: 46px;
-        Text { text: l; color: i == root.selected ? Theme.on-primary : Theme.on-surface; font-family: Theme.body; font-size: 15px; font-weight: 600; }
-        TouchArea { clicked => { root.picked(i); } }
-    }
-    // Centro: valore grande con frecce
-    Rectangle {
-        x: root.c - 70px; y: root.c - 40px; width: 140px; height: 80px; border-radius: 24px;
-        background: Theme.container-high;
-        Text { y: 8px; height: 44px; width: parent.width; text: root.center-text; color: Theme.on-surface; font-family: Theme.display; font-size: 30px; font-weight: 500; horizontal-alignment: center; vertical-alignment: center; }
-        Text { y: 50px; width: parent.width; text: root.center-sub; color: Theme.on-surface-variant; font-family: Theme.body; font-size: 12px; horizontal-alignment: center; }
-        if root.center-sub != "": Rectangle {
-            x: 0; y: 0; width: 32px; height: parent.height;
-            Icon { d: Icons.back; size: 18px; tint: Theme.on-surface-variant; }
-            TouchArea { clicked => { root.prev(); } }
-        }
-        if root.center-sub != "": Rectangle {
-            x: parent.width - 32px; y: 0; width: 32px; height: parent.height;
-            Icon { d: Icons.fwd; size: 18px; tint: Theme.on-surface-variant; }
-            TouchArea { clicked => { root.next(); } }
-        }
-    }
-}
-
 component BigButton inherits Rectangle {
     in property <string> label;
     in property <bool> solid: true;

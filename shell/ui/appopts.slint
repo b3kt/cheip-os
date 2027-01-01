@@ -46,17 +46,6 @@ component OptLine inherits Group {
     }
 }
 
-component Fact inherits Group {
-    in property <string> label;
-    in property <string> value;
-    height: max(68px, vl.preferred-height + 24px);
-    vl := VerticalLayout {
-        x: 20px; width: parent.width - 40px; alignment: center; spacing: 3px;
-        Text { text: root.label; color: Theme.on-surface; font-family: Theme.body; font-size: 17px; }
-        Text { text: root.value; color: Theme.on-surface-variant; font-family: Theme.body; font-size: 14px; wrap: word-wrap; }
-    }
-}
-
 component Head inherits Text {
     height: 44px;
     color: Theme.primary; font-family: Theme.body; font-size: 14px; font-weight: 600;
@@ -70,7 +59,7 @@ export component AppOptsPage inherits Rectangle {
     RoundButton { x: 8px; y: 30px; icon: Icons.back; tint: Theme.on-surface; clicked => { AppOpts.open = false; } }
     Flickable {
         x: 12px; y: 80px; width: parent.width - 24px; height: parent.height - 80px;
-        viewport-height: body.preferred-height + 32px;
+        content-height: body.preferred-height + 32px;
         body := VerticalLayout {
             width: parent.width; alignment: start; spacing: 2px;
             // who: the app's glyph on a cookie, name and version

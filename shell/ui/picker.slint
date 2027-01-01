@@ -33,7 +33,7 @@ export component PickSheet inherits Rectangle {
         // the four folders, one tap away
         Flickable {
             x: 16px; y: 72px; width: parent.width - 32px; height: 40px;
-            viewport-width: Pick.roots.length * 128px;
+            content-width: Pick.roots.length * 128px;
             for r[i] in Pick.roots: Rectangle {
                 x: i * 128px; width: 120px; height: 40px; border-radius: 20px;
                 background: Pick.where == r.name ? Theme.secondary-container : Theme.container-highest;
@@ -48,7 +48,7 @@ export component PickSheet inherits Rectangle {
         // the folder's content
         list := Flickable {
             y: 122px; height: sheet.panel-h - 122px - 84px;
-            viewport-height: Pick.entries.length * 60px + 12px;
+            content-height: Pick.entries.length * 60px + 12px;
             for e[i] in Pick.entries: Rectangle {
                 property <bool> sel: e.on;
                 y: i * 60px; width: list.width; height: 60px;

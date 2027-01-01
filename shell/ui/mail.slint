@@ -60,7 +60,7 @@ component MailSetup inherits Rectangle {
     AppGear { x: parent.width - 60px; y: 38px; app: "mail"; }
     Flickable {
         y: 28px; height: parent.height - 28px;
-        viewport-height: col.preferred-height + 60px;
+        content-height: col.preferred-height + 60px;
         col := VerticalLayout {
             x: 24px; width: parent.width - 48px;
             alignment: start;
@@ -228,7 +228,7 @@ export component MailApp inherits Rectangle {
         property <length> top: MailG.error != "" ? 170px : 100px;
         mf := Flickable {
             x: 12px; y: list.top; width: parent.width - 24px; height: parent.height - list.top;
-            viewport-height: MailG.rows.length * 90px + (MailG.more-left ? 72px : 0px) + 100px;
+            content-height: MailG.rows.length * 90px + (MailG.more-left ? 72px : 0px) + 100px;
             for m[i] in MailG.rows: MailItem {
                 y: i * 90px; width: mf.width;
                 m: m; hue: i; first: i == 0; last: i == MailG.rows.length - 1;
@@ -271,7 +271,7 @@ export component MailApp inherits Rectangle {
         RoundButton { x: parent.width - 56px; y: 34px; icon: Icons.trash; clicked => { MailG.delete-open(); } }
         Flickable {
             y: 84px; height: parent.height - 84px - 76px;
-            viewport-height: rc.preferred-height + 40px;
+            content-height: rc.preferred-height + 40px;
             rc := VerticalLayout {
                 x: 20px; width: parent.width - 40px;
                 alignment: start;

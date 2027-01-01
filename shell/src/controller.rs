@@ -1069,7 +1069,6 @@ thread_local! {
 static HW_STAMP: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 static VBAT_HIST: std::sync::Mutex<std::collections::VecDeque<(u64, i32)>> = std::sync::Mutex::new(std::collections::VecDeque::new());
 static UI_MAX_STALL: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
-static UI_STALLS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 /// Everything the Log app shows, read now (cheap sysfs and log files)
 /// The Log app: a few fixed sections, each one card, so nothing jumps around

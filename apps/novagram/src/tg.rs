@@ -115,6 +115,7 @@ pub struct ChatRow {
     pub muted: bool,
     /// the last message is mine
     pub out: bool,
+    #[allow(dead_code)] // filled, not read yet
     pub date: i64,
 }
 
@@ -131,10 +132,12 @@ pub struct MsgRow {
     /// "Photo", "Voice message", "File: name.pdf"... empty for plain text
     pub media: String,
     /// a picture on disk for this message, when it has been fetched
+    #[allow(dead_code)] // filled, not read yet
     pub photo: String,
     pub edited: bool,
     /// "X joined the group" and the like: a line in the middle
     pub service: bool,
+    #[allow(dead_code)] // filled, not read yet
     pub date: i64,
     /// the message it answers
     pub reply: i32,
@@ -199,6 +202,7 @@ pub enum Ev {
     /// a call, as it stands now
     Call(CallInfo),
     /// the call is over: chat, why
+    #[allow(dead_code)] // the chat is not read yet
     CallEnd(i64, String),
     /// the small photo of a chat (0: me) is on disk
     Avatar(i64, String),
@@ -286,7 +290,7 @@ fn api_key() -> Option<(i32, String)> {
 
 fn local(ts: i64) -> libc::tm {
     let mut tm: libc::tm = unsafe { std::mem::zeroed() };
-    let t = ts as libc::time_t;
+    let t = ts as _;
     unsafe { libc::localtime_r(&t, &mut tm) };
     tm
 }

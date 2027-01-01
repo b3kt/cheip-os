@@ -75,7 +75,7 @@ fn due_in(st: &Shared) -> Option<i64> {
     alarm.into_iter().chain(reminder).min().map(|t| t - now)
 }
 
-pub fn timer(ui: &AppWindow, st: &Shared) -> slint::Timer {
+pub fn timer(_ui: &AppWindow, st: &Shared) -> slint::Timer {
     let t = slint::Timer::default();
     if !st.borrow().live || !Path::new(HELPER).exists() {
         return t;

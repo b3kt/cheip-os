@@ -138,7 +138,7 @@ export component FilesApp inherits Rectangle {
     // ---------- Home di Files ----------
     if Files.view == "home" || root.wide: Flickable {
         x: 0; y: 0; width: root.wide ? root.lx : root.width; height: root.height;
-        viewport-height: max(self.height, (root.wide ? 230px + Files.categories.length * 62px : 238px + ceil(Files.categories.length / 2) * 82px) + 24px);
+        content-height: max(self.height, (root.wide ? 230px + Files.categories.length * 62px : 238px + ceil(Files.categories.length / 2) * 82px) + 24px);
         Title { x: 16px; y: 34px; text: @tr("Files"); }
         AppGear { x: parent.width - 60px; y: 36px; app: "files"; }
         Card {
@@ -555,7 +555,7 @@ export component FilesApp inherits Rectangle {
         // A document reads like a page: white paper, dark text, margins
         if Files.viewer == "text": Flickable {
             x: 12px; y: 84px; width: parent.width - 24px; height: parent.height - 100px;
-            viewport-height: page.height + 24px;
+            content-height: page.height + 24px;
             page := Rectangle {
                 y: 0; width: parent.width; height: max(vt.preferred-height + 56px + (Files.viewer-vcf ? 96px : 0px), parent.height - 24px);
                 border-radius: 16px; background: #fbfbf8;

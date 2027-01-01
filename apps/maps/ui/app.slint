@@ -305,7 +305,7 @@ component Sheet inherits Rectangle {
 component Kinds inherits Flickable {
     in property <bool> raised: true;
     height: 40px;
-    viewport-width: row.preferred-width + 24px;
+    content-width: row.preferred-width + 24px;
     row := HorizontalLayout {
         x: 12px; spacing: 8px; height: 36px;
         for k[ki] in [
@@ -446,7 +446,7 @@ export component MapsApp inherits Rectangle {
         }
         if Maps.steps-open: Flickable {
             y: 204px; height: parent.height - 204px;
-            viewport-height: Maps.steps.length * 64px + 16px;
+            content-height: Maps.steps.length * 64px + 16px;
             for s[i] in Maps.steps: Rectangle {
                 y: i * 64px; height: 64px;
                 Ic { x: 24px; d: Maps.turn(s.kind); size: 26px; tint: Theme.on-surface; }
@@ -520,7 +520,7 @@ export component MapsApp inherits Rectangle {
         rl := Flickable {
             visible: Maps.query != "" || Maps.busy;
             y: 104px; height: parent.height - 104px;
-            viewport-height: Maps.results.length * 72px + 24px;
+            content-height: Maps.results.length * 72px + 24px;
             for p[i] in Maps.results: Rectangle {
                 y: i * 72px; height: 72px; background: pa.pressed ? Theme.container : transparent;
                 Rectangle { x: 16px; y: 14px; width: 44px; height: 44px; border-radius: 22px; background: Theme.secondary-container; Ic { d: MapIcons.location-on; size: 22px; tint: Theme.on-secondary-container; } }

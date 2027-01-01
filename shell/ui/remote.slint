@@ -47,7 +47,7 @@ component FindScreen inherits Rectangle {
         }
         Flickable {
             y: 60px; height: parent.height - 60px;
-            viewport-height: fl.preferred-height + 24px;
+            content-height: fl.preferred-height + 24px;
             fl := VerticalLayout {
                 x: 0; width: parent.width; padding-left: 8px; padding-right: 8px;
                 ListRow { label: @tr("I don't know"); detail: @tr("Try the most common codes first"); clicked => { Remote.find-start(""); } }
@@ -290,7 +290,7 @@ export component RemoteApp inherits Rectangle {
         }
         Flickable {
             y: 92px; height: root.height - 92px;
-            viewport-height: bl.preferred-height + 24px;
+            content-height: bl.preferred-height + 24px;
             bl := VerticalLayout {
                 x: 0; width: parent.width; padding-left: 8px; padding-right: 8px;
                 for b[i] in Remote.brands: ListRow {

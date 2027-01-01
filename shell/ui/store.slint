@@ -101,7 +101,7 @@ component AppPage inherits Rectangle {
     }
     Flickable {
         y: 84px; height: root.height - 84px;
-        viewport-height: body.preferred-height + 40px;
+        content-height: body.preferred-height + 40px;
         body := VerticalLayout {
             x: 20px; width: parent.width - 40px;
             spacing: 18px;
@@ -128,7 +128,7 @@ component AppPage inherits Rectangle {
             if StoreG.detail.busy: Text { text: StoreG.detail.action; color: Theme.primary; font-family: Theme.body; font-size: 13px; wrap: word-wrap; }
             if StoreG.detail-shots.length > 0: Flickable {
                 height: 300px;
-                viewport-width: StoreG.detail-shots.length * 162px;
+                content-width: StoreG.detail-shots.length * 162px;
                 for img[i] in StoreG.detail-shots: Rectangle {
                     x: i * 162px; width: 150px; height: 300px; border-radius: 18px; clip: true;
                     background: Theme.container-high;
@@ -181,7 +181,7 @@ component UpdatesPage inherits Rectangle {
     }
     if StoreG.updates.length > 0: Flickable {
         y: 160px; height: root.height - 160px;
-        viewport-height: StoreG.updates.length * 96px + 24px;
+        content-height: StoreG.updates.length * 96px + 24px;
         for it[i] in StoreG.updates: AppRow { y: i * 96px; width: parent.width; item: it; }
     }
 }
@@ -289,7 +289,7 @@ export component StoreApp inherits Rectangle {
     }
     if root.searching && StoreG.results.length > 0: Flickable {
         x: root.lx; width: root.cw; y: root.top; height: root.height - root.top;
-        viewport-height: StoreG.results.length * 96px + 24px;
+        content-height: StoreG.results.length * 96px + 24px;
         for it[i] in StoreG.results: AppRow { y: i * 96px; width: parent.width; item: it; }
     }
     // Apps: every app, with a heading per category
@@ -301,7 +301,7 @@ export component StoreApp inherits Rectangle {
         animate x { duration: 340ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1); }
         visible: StoreG.tab <= 1;
         y: root.top; height: root.height - root.top;
-        viewport-height: lay.preferred-height + 24px;
+        content-height: lay.preferred-height + 24px;
         lay := VerticalLayout {
             y: 0; width: parent.width;
             if StoreG.updates.length > 0: Rectangle {
@@ -342,7 +342,7 @@ export component StoreApp inherits Rectangle {
         x: (1 - StoreG.tab) * root.cw; width: root.cw;
         animate x { duration: 340ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1); }
         y: root.top; height: root.height - root.top;
-        viewport-height: 8px + StoreG.linux.length * 96px + 24px;
+        content-height: 8px + StoreG.linux.length * 96px + 24px;
         for it[i] in StoreG.linux: AppRow { y: 8px + i * 96px; width: parent.width; item: it; }
     }
     // System apps: made for this phone, updated with Cheip OS
@@ -351,7 +351,7 @@ export component StoreApp inherits Rectangle {
         animate x { duration: 340ms; easing: cubic-bezier(0.2, 0.9, 0.1, 1); }
         visible: StoreG.tab >= 1;
         y: root.top; height: root.height - root.top;
-        viewport-height: 8px + StoreG.system.length * 96px + 24px;
+        content-height: 8px + StoreG.system.length * 96px + 24px;
         for it[i] in StoreG.system: AppRow { y: 8px + i * 96px; width: parent.width; item: it; }
     }
     }

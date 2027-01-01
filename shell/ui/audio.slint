@@ -169,7 +169,7 @@ export component MusicApp inherits Rectangle {
     Flickable {
         x: root.lx; width: root.cw;
         y: root.wide ? 32px : 112px; height: parent.height - self.y - (Audio.active && Audio.own ? 76px : 0px);
-        viewport-height: Music.tracks.length * 72px + 12px;
+        content-height: Music.tracks.length * 72px + 12px;
         for t[i] in Music.tracks: Row { y: i * 72px; width: parent.width; item: t; clicked => { Music.play(i); } }
     }
     NowBar { x: root.lx; y: parent.height - 76px; width: root.cw; }
@@ -218,7 +218,7 @@ export component RadioApp inherits Rectangle {
         // under the error line when there is one, never over it
         y: root.wide ? (Radio.error != "" ? 96px : 32px) : (Radio.error != "" ? 250px : 200px);
         height: parent.height - self.y - (Audio.active && Audio.own ? 76px : 0px);
-        viewport-height: root.list.length * 72px + 12px;
+        content-height: root.list.length * 72px + 12px;
         for r[i] in root.list: Row {
             y: i * 72px; width: parent.width; item: r;
             clicked => { if (Radio.tab == 0) { Radio.play-station(i); } else { Radio.open-pod(i); } }
@@ -242,7 +242,7 @@ export component RadioApp inherits Rectangle {
         if Radio.loading: CheipLoader { x: (parent.width - 48px) / 2; y: 260px; size: 48px; }
         Flickable {
             y: 204px; height: parent.height - 204px - (Audio.active && Audio.own ? 76px : 0px);
-            viewport-height: Radio.episodes.length * 72px + 12px;
+            content-height: Radio.episodes.length * 72px + 12px;
             for e[i] in Radio.episodes: Row { y: i * 72px; width: parent.width; item: e; clicked => { Radio.play-episode(i); } }
         }
     }

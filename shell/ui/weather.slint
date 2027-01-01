@@ -51,7 +51,7 @@ export component WeatherApp inherits Rectangle {
     Flickable {
         x: root.lx; width: root.width - root.lx;
         y: root.wide ? 28px : 0px; height: root.height - self.y;
-        viewport-height: col.preferred-height + 40px;
+        content-height: col.preferred-height + 40px;
         col := VerticalLayout {
             x: 0; width: parent.width;
             // the hero: place, big temperature, the sky
@@ -65,7 +65,7 @@ export component WeatherApp inherits Rectangle {
             }
             // places
             if Weather.places.length > 1: Flickable {
-                height: 52px; viewport-width: Weather.places.length * 140px + 16px;
+                height: 52px; content-width: Weather.places.length * 140px + 16px;
                 for p[i] in Weather.places: Rectangle {
                     x: 16px + i * 140px; y: 6px; width: 132px; height: 40px; border-radius: 20px;
                     background: p.cur ? Theme.secondary-container : Theme.container-high;
@@ -90,7 +90,7 @@ export component WeatherApp inherits Rectangle {
                     x: 16px; y: 8px; width: parent.width - 32px; height: 134px; border-radius: 28px; background: Theme.container-low; clip: true;
                     Text { x: 18px; y: 12px; text: @tr("Next hours"); color: Theme.on-surface-variant; font-family: Theme.body; font-size: 13px; font-weight: 600; }
                     Flickable {
-                        y: 36px; height: 96px; viewport-width: Weather.hours.length * 62px + 16px;
+                        y: 36px; height: 96px; content-width: Weather.hours.length * 62px + 16px;
                         for h[i] in Weather.hours: Rectangle {
                             x: 10px + i * 62px; width: 58px; height: 96px;
                             Text { y: 0; width: parent.width; text: h.time; color: Theme.on-surface-variant; font-family: Theme.body; font-size: 12px; horizontal-alignment: center; }

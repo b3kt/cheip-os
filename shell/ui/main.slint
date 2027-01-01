@@ -35,39 +35,6 @@ import { SimPinScreen } from "sim.slint";
 export { ShareG, SimG, Pick, PickEntry, StoreG, StoreItem, WlLayer, DetoxG, DetoxItem, WebG, WebTab, Games, TileCell, TowerBlock, Weather, WxHour, WxDay, WxPlace, Audio, Music, Radio, MediaRow, AppOpts, OptRow, MailG, MailRow, MailBox, MailAtt } from "data.slint";
 export { Setup, Calc, Kbd, Theme, Icons, Style, Clock, Sys, Shell, Cal, Notes, Cam, Remote, Phone, Msg, Web, Files, Settings, ScreenId, AppEntry, NotifItem, ToggleItem, RecentItem, DayCell, EventItem, NoteItem, CallRow, ContactRow, NumberRow, ThreadRow, Bubble, WebBlock, TabRow, FileRow, WifiRow, CatRow, AlarmRow, CityRow, LapRow, SRow, Swatch }
 
-// System log: what the phone is doing (cores, clock, charger, USB, network, input)
-component LogApp inherits Rectangle {
-    background: Theme.surface;
-    // Read only while the app is open; sections keep their place
-    Timer { interval: 4s; running: true; triggered => { Sys.refresh-log(); } }
-    init => { Sys.refresh-log(); }
-    StatusBar { y: 0; width: parent.width; }
-    Text { x: 24px; y: 40px; text: @tr("Log"); color: Theme.on-surface; font-family: Theme.display; font-size: 30px; font-weight: 500; }
-    Text { x: 24px; y: 80px; width: parent.width - 48px; text: (Sys.tablet ? @tr("What the tablet is doing, updated every few seconds") : @tr("What the phone is doing, updated every few seconds")); color: Theme.on-surface-variant; font-family: Theme.body; font-size: 13px; }
-    Flickable {
-        x: 16px; y: 112px; width: parent.width - 32px; height: parent.height - 120px;
-        viewport-height: col.preferred-height + 24px;
-        col := VerticalLayout {
-            width: parent.width;
-            spacing: 10px;
-            for sec in Sys.log-sections: Rectangle {
-                border-radius: 24px;
-                background: Theme.container-high;
-                height: body.preferred-height + 56px;
-                Text {
-                    x: 18px; y: 14px; text: sec.title;
-                    color: Theme.primary; font-family: Theme.body; font-size: 14px; font-weight: 700;
-                }
-                body := Text {
-                    x: 18px; y: 40px; width: parent.width - 36px;
-                    text: sec.body; wrap: word-wrap;
-                    color: Theme.on-surface; font-family: Theme.body; font-size: 13px;
-                }
-            }
-        }
-    }
-}
-
 // Navigation key: Expressive round touch target, Android-style glyph
 component NavKey inherits Rectangle {
     in property <int> kind; // 0 back, 1 home (Cheip OS cookie), 2 recents
