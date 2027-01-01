@@ -1,0 +1,67 @@
+apps/code/src/ui.rs
+  s_d7b3cb159c2eab::t_133845e10234fd 105,1163,1182
+apps/code/ui/app.slint
+  s_d7b3cb159c2eab::t_70730a20969f0d 128,179,188-189,192-193,197-198,202,206,208,254,293,341,398,453,472,494,506,552
+apps/maps/ui/app.slint
+  s_d7b3cb159c2eab::t_e9a5463a4161f4 308,449,523
+apps/novagram/src/tg.rs
+  s_d7b3cb159c2eab::t_fd53ee66685956 118,135,140,205,293
+apps/novagram/ui/app.slint
+  s_d7b3cb159c2eab::t_f99c4593b00647 340,478,482,744,746-747,751,753,755,784-785,834,1035,1038,1067,1070,1190
+shell/src/ctl_sleep.rs
+  s_d7b3cb159c2eab::t_53f48dbb003738 78
+shell/ui/appopts.slint
+  s_d7b3cb159c2eab::t_edae9813e68f3f 62
+shell/ui/audio.slint
+  s_d7b3cb159c2eab::t_a3b3cf54ebf079 172,221,245
+shell/ui/components.slint
+  s_d7b3cb159c2eab::t_d366a137ba1773 888
+shell/ui/detox.slint
+  s_d7b3cb159c2eab::t_038db902ca63cf 188,214,328
+shell/ui/files.slint
+  s_d7b3cb159c2eab::t_a58c9694a2a388 141,558
+shell/ui/mail.slint
+  s_d7b3cb159c2eab::t_28d698220cf5bd 63,231,274
+shell/ui/picker.slint
+  s_d7b3cb159c2eab::t_cb73b1c9120055 36,51
+shell/ui/remote.slint
+  s_d7b3cb159c2eab::t_b3792a89ea0ed9 50,293
+shell/ui/store.slint
+  s_d7b3cb159c2eab::t_7458e3645af662 104,131,184,292,304,345,354
+shell/ui/weather.slint
+  s_d7b3cb159c2eab::t_620c274c13544c 54,68,93
+shell/ui/webchrome.slint
+  s_d7b3cb159c2eab::t_6aead4d7c85fb4 68,145,164,193
+shell/vendor/i-slint-backend-linuxkms-1.19.1/display/gbmdisplay.rs
+  s_d7b3cb159c2eab::t_a9eb51b5015f22 66
+shell/vendor/i-slint-backend-linuxkms-1.19.1/display/mdpdisplay.rs
+  s_d7b3cb159c2eab::t_6ab65507356b3f 323
+shell/vendor/i-slint-backend-linuxkms-1.19.1/display/swdisplay/dumbbuffer.rs
+  s_d7b3cb159c2eab::t_339723e260608e 20
+shell/vendor/i-slint-backend-linuxkms-1.19.1/renderer/femtovg_mdp.rs
+  s_d7b3cb159c2eab::t_9510d26c99864d 3
+shell/vendor/smithay-0.7.0/src/backend/allocator/swapchain.rs
+  s_d7b3cb159c2eab::t_df5680f0380b02 207
+shell/vendor/smithay-0.7.0/src/input/keyboard/mod.rs
+  s_d7b3cb159c2eab::t_dfa4b8a89c43dc 15
+shell/vendor/smithay-0.7.0/src/wayland/seat/keyboard.rs
+  s_d7b3cb159c2eab::t_f8386f4f0e20f0 3
+shell/vendor/smithay-0.7.0/src/wayland/shm/pool.rs
+  s_d7b3cb159c2eab::t_ff92bc329a0f96 303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7b00356e39ae0d4d269eb02f4c24d9ed7cc57d6b",
+  "prompts": {},
+  "sessions": {
+    "s_d7b3cb159c2eab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0a725a6f-7215-4de4-be1e-8a4f433a98e5",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "b3kt <subekti.cahyo@hotmail.com>"
+    }
+  }
+}
